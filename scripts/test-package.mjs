@@ -24,7 +24,7 @@ export function testPackage(tarball = join(output, asset), dependency = `file:${
       assert.deepEqual(readFileSync(join(packed, path)), run('git', ['show', `HEAD:packages/tempgrpcd-protos/${path}`], { stdio: 'pipe', encoding: null }), `Packed output changed: ${path}`);
     }
     const consumer = join(temporary, 'consumer'); mkdirSync(consumer);
-    writeFileSync(join(consumer, 'package.json'), JSON.stringify({ private: true, type: 'module', dependencies: { [manifest.name]: dependency, typescript: '5.9.2', '@protobuf-ts/runtime': '2.11.1', '@protobuf-ts/runtime-rpc': '2.11.1' }, overrides: { '@protobuf-ts/runtime': '2.11.1', '@protobuf-ts/runtime-rpc': '2.11.1' }, trustedDependencies: [] }));
+    writeFileSync(join(consumer, 'package.json'), JSON.stringify({ private: true, type: 'module', dependencies: { [manifest.name]: dependency, typescript: '5.9.3', '@protobuf-ts/runtime': '2.11.1', '@protobuf-ts/runtime-rpc': '2.11.1' }, overrides: { '@protobuf-ts/runtime': '2.11.1', '@protobuf-ts/runtime-rpc': '2.11.1' }, trustedDependencies: [] }));
     writeFileSync(join(consumer, 'bunfig.toml'), '[install]\nlinker = "isolated"\n[run]\nbun = true\n');
     cpSync(join(root, 'scripts/fixtures'), consumer, { recursive: true });
     const env = { ...process.env, PATH: dirname(bun), BUN_INSTALL_CACHE_DIR: join(temporary, 'cache') };
@@ -32,7 +32,7 @@ export function testPackage(tarball = join(output, asset), dependency = `file:${
     const digest = sha256(join(consumer, 'bun.lock'));
     for (const name of ['@protobuf-ts/runtime', '@protobuf-ts/runtime-rpc', 'typescript']) {
       const actual = JSON.parse(readFileSync(join(consumer, 'node_modules', name, 'package.json'))).version;
-      assert.equal(actual, name === 'typescript' ? '5.9.2' : '2.11.1');
+      assert.equal(actual, name === 'typescript' ? '5.9.3' : '2.11.1');
     }
     rmSync(join(consumer, 'node_modules'), { recursive: true });
     run(bun, ['install', '--frozen-lockfile'], { cwd: consumer, env });
