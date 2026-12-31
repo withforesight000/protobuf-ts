@@ -20,7 +20,7 @@ Use the versioned GitHub Release asset, not the repository source archive or a
 Run your package manager's initial install and commit its lockfile. Subsequent
 installs should use frozen mode. The SDK's dependency ranges remain `^2.11.1`;
 this repository's pnpm lockfile does not constrain downstream resolution. The
-compatibility fixture pins runtime/runtime-rpc 2.11.1 and TypeScript 5.9.2.
+compatibility fixture pins runtime/runtime-rpc 2.11.1 and TypeScript 5.9.3.
 Consumer installation needs no SDK build step or install script permission.
 
 Release assets include `SHA256SUMS` and `provenance.json`, identifying the exact

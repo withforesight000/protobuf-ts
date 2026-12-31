@@ -30,7 +30,7 @@ try {
     package: manifest.name, version: manifest.version,
     sourceCommit: capture('git', ['rev-parse', 'HEAD']),
     worktreeDirty: Boolean(capture('git', ['status', '--porcelain'])),
-    tools: { node: process.versions.node, pnpm: '10.15.0', typescript: '5.9.2', bunConsumer: '1.4.3' },
+    tools: { node: process.versions.node, pnpm: '10.15.0', typescript: '5.9.3', bunConsumer: '1.4.3' },
     artifact: { name: asset, sha256: digest },
     dist: Object.fromEntries(files(built).map(path => [path, sha256(join(built, path))]))
   };
